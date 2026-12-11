@@ -8,6 +8,8 @@ class Contribution:
     identities: tuple
 
 def evaluate(compiled, log_rates):
+    """Target-cause likelihood. Non-random loss is treated as non-informative
+    right censoring, identical to independent censoring."""
     j=len(log_rates); k=len(log_rates[0])
     if not j or not k or any(len(row)!=k for row in log_rates): raise ValueError('rate shape')
     rates=[[math.exp(x) for x in row] for row in log_rates]

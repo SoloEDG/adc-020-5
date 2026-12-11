@@ -7,3 +7,4 @@ demo:
 	$(PYTHON) -m survival data/demo.jsonl --workers 2 --checkpoint /tmp/adc020-demo.json
 bench:
 	$(PYTHON) benchmarks/baseline.py
+	$(PYTHON) -m benchmarks.generative
